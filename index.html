@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập KTCK 1 - KHTN 7 | GV: Trần Phương Đông</title>
+<style>
+:root {
+  --primary: #1565c0; --primary-dark: #0d47a1; --primary-light: #42a5f5;
+  --accent: #00acc1; --green: #43a047; --green-dark: #2e7d32;
+  --red: #e53935; --red-dark: #c62828; --gold: #ffb300; --gold-dark: #f57f17;
+  --bg: #f0f4f9; --card: #fff; --text: #1a2332; --text-light: #546e7a;
+  --border: #d6e0eb; --shadow: 0 2px 12px rgba(21,101,192,.08);
+  --shadow-lg: 0 8px 30px rgba(21,101,192,.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; min-height:100vh; }
+.screen { display:none; } .screen.active { display:block; }
+
+/* INTRO */
+.intro-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:30px 18px; background:linear-gradient(135deg,#e3f2fd 0%,#e0f7fa 50%,#f3e5f5 100%); position:relative; overflow:hidden; }
+.intro-wrap::before { content:''; position:absolute; inset:0; background-image:radial-gradient(circle at 15% 20%,rgba(21,101,192,.08) 0%,transparent 30%),radial-gradient(circle at 85% 80%,rgba(0,172,193,.08) 0%,transparent 30%); pointer-events:none; }
+.intro-card { background:var(--card); border-radius:20px; padding:42px 38px; max-width:560px; width:100%; box-shadow:var(--shadow-lg); position:relative; z-index:2; border-top:5px solid var(--primary); }
+.intro-card .badge { display:inline-block; padding:5px 16px; background:linear-gradient(135deg,#e3f2fd,#bbdefb); color:var(--primary-dark); border-radius:20px; font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; }
+.intro-card h1 { font-size:24px; color:var(--primary-dark); margin-bottom:6px; line-height:1.3; }
+.intro-card .subtitle { font-size:14px; color:var(--text-light); margin-bottom:26px; }
+.info-list { background:#f8fafd; border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; margin-bottom:24px; font-size:13.5px; }
+.info-list li { list-style:none; padding:4px 0; color:var(--text); display:flex; align-items:center; gap:8px; }
+.info-list li::before { content:'✓'; color:var(--accent); font-weight:900; flex-shrink:0; }
+.auto-badge { background:linear-gradient(135deg,#e8f5e9,#c8e6c9); border:2px solid #66bb6a; border-radius:10px; padding:10px 14px; margin-bottom:20px; font-size:12.5px; color:#1b5e20; display:flex; align-items:center; gap:8px; }
+.auto-badge .icon { font-size:18px; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:13px; font-weight:700; color:var(--text); margin-bottom:6px; }
+.form-group label .req { color:var(--red); margin-left:2px; }
+.form-group input { width:100%; padding:12px 16px; border:2px solid var(--border); border-radius:10px; font-family:inherit; font-size:15px; color:var(--text); transition:all .2s; background:#fafbfd; }
+.form-group input:focus { outline:none; border-color:var(--primary-light); background:#fff; box-shadow:0 0 0 4px rgba(21,101,192,.1); }
+.start-btn { width:100%; padding:15px; border:none; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; font-family:inherit; font-size:16px; font-weight:800; letter-spacing:.5px; cursor:pointer; transition:all .25s; margin-top:8px; box-shadow:0 6px 20px rgba(21,101,192,.35); }
+.start-btn:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(21,101,192,.45); }
+.teacher-footer { text-align:center; margin-top:22px; padding-top:18px; border-top:1px dashed var(--border); font-size:12px; color:var(--text-light); }
+.teacher-footer strong { color:var(--primary-dark); }
+
+/* TEST HEADER */
+.test-header { position:sticky; top:0; z-index:100; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; padding:12px 18px; box-shadow:0 4px 20px rgba(13,71,161,.3); }
+.test-header-inner { max-width:1000px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.student-name { font-size:15px; font-weight:800; }
+.student-class { font-size:12px; opacity:.85; }
+.test-header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.header-chip { display:flex; align-items:center; gap:6px; padding:6px 12px; background:rgba(255,255,255,.18); backdrop-filter:blur(10px); border-radius:8px; font-size:13px; font-weight:700; border:1px solid rgba(255,255,255,.25); }
+.submit-top { padding:8px 16px; border:none; border-radius:8px; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#2d1b0e; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; transition:all .2s; text-transform:uppercase; }
+.submit-top:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(255,179,0,.5); }
+.progress-bar-wrap { background:var(--primary-dark); padding:0 18px 10px; }
+.progress-bar-inner { max-width:1000px; margin:0 auto; }
+.progress-track { height:6px; background:rgba(255,255,255,.2); border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--gold),#ffd54f); width:0%; border-radius:3px; transition:width .4s ease; }
+
+/* Q NAV */
+.q-nav-wrap { position:sticky; top:88px; z-index:90; background:var(--card); border-bottom:2px solid var(--border); padding:10px 18px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+.q-nav-inner { max-width:1000px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.q-nav-label { font-size:11.5px; font-weight:800; color:var(--text-light); text-transform:uppercase; letter-spacing:.8px; }
+.q-nav-chips { display:flex; flex-wrap:wrap; gap:4px; flex:1; }
+.q-chip { width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:6px; border:1.5px solid var(--border); background:#fff; color:var(--text-light); font-size:11.5px; font-weight:700; cursor:pointer; transition:all .15s; }
+.q-chip:hover { transform:scale(1.1); border-color:var(--primary-light); }
+.q-chip.answered { background:linear-gradient(135deg,var(--green),#66bb6a); color:#fff; border-color:var(--green-dark); }
+
+/* TEST BODY */
+.test-body { max-width:1000px; margin:0 auto; padding:22px 18px 120px; }
+.test-instructions { background:linear-gradient(135deg,#fff8e1,#ffecb3); border-left:4px solid var(--gold); border-radius:10px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#6d4c00; }
+.exam-q { background:var(--card); border-radius:12px; padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow); border-left:4px solid var(--primary-light); scroll-margin-top:200px; }
+.exam-q-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+.exam-q-num { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:36px; padding:0 8px; background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; border-radius:8px; font-weight:900; font-size:15px; }
+.exam-q-points { margin-left:auto; padding:3px 10px; background:#fff8e1; color:var(--gold-dark); border-radius:12px; font-size:10.5px; font-weight:800; border:1px solid #ffe082; }
+.exam-q-text { font-size:15px; font-weight:700; color:var(--text); margin-bottom:14px; line-height:1.7; }
+.frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; font-size:.95em; line-height:1.15; }
+.frac .num { border-bottom:1.5px solid currentColor; padding:0 6px 1px; }
+.frac .den { padding:1px 6px 0; }
+.question-table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; background:#fafbfd; border-radius:8px; overflow:hidden; }
+.question-table th, .question-table td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+.question-table th { background:linear-gradient(135deg,#e3f2fd,#bbdefb); color:var(--primary-dark); font-weight:800; }
+.figure-box { background:#f0f4f9; border:2px dashed var(--border); border-radius:10px; padding:14px; margin:10px 0; text-align:center; }
+.exam-opts { display:flex; flex-direction:column; gap:9px; }
+.exam-opt { padding:12px 16px; background:#fafbfd; border:2px solid #e4ecf5; border-radius:10px; cursor:pointer; transition:all .15s; font-size:14px; display:flex; align-items:flex-start; gap:12px; line-height:1.6; user-select:none; }
+.exam-opt:hover { background:#eff6ff; border-color:var(--primary-light); }
+.exam-opt.selected { background:linear-gradient(135deg,#e3f2fd,#bbdefb); border-color:var(--primary); box-shadow:0 0 0 3px rgba(21,101,192,.15); }
+.exam-opt-letter { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:#e3f2fd; color:var(--primary-dark); border-radius:8px; font-weight:900; font-size:13px; flex-shrink:0; }
+.exam-opt.selected .exam-opt-letter { background:var(--primary); color:#fff; }
+.exam-opt-text { flex:1; }
+.test-bottom-bar { position:fixed; bottom:0; left:0; right:0; background:var(--card); padding:14px 18px; box-shadow:0 -4px 20px rgba(0,0,0,.1); border-top:2px solid var(--primary-light); z-index:95; }
+.test-bottom-inner { max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.bottom-info { font-size:13px; color:var(--text-light); font-weight:600; }
+.bottom-info strong { color:var(--primary-dark); font-size:15px; }
+.submit-main { padding:12px 28px; border:none; border-radius:10px; background:linear-gradient(135deg,var(--green),#66bb6a); color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:all .2s; box-shadow:0 6px 20px rgba(67,160,71,.35); text-transform:uppercase; }
+.submit-main:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(67,160,71,.45); }
+
+/* RESULT */
+.result-wrap { max-width:900px; margin:0 auto; padding:30px 18px 40px; }
+.result-hero { text-align:center; padding:32px 24px 26px; background:linear-gradient(135deg,var(--primary-dark),var(--primary),var(--primary-light)); color:#fff; border-radius:20px; margin-bottom:22px; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; }
+.result-hero .emoji { font-size:62px; display:block; margin-bottom:8px; animation:pop .6s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop { 0%{transform:scale(0) rotate(-180deg);} 100%{transform:scale(1) rotate(0);} }
+.result-hero h1 { font-size:22px; margin-bottom:6px; font-weight:900; }
+.result-hero .grade-tag { display:inline-block; padding:6px 20px; background:rgba(255,255,255,.22); border-radius:20px; font-size:13px; font-weight:800; margin-top:8px; border:1px solid rgba(255,255,255,.35); text-transform:uppercase; }
+.result-hero .score-big { font-size:68px; font-weight:900; font-family:'Consolas',monospace; line-height:1; margin:12px 0 4px; }
+.result-hero .score-big .den { font-size:30px; opacity:.7; }
+.result-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-bottom:22px; }
+.result-stat { background:var(--card); border-radius:14px; padding:16px; text-align:center; box-shadow:var(--shadow); border-top:3px solid var(--primary-light); }
+.result-stat.green { border-top-color:var(--green); }
+.result-stat.red { border-top-color:var(--red); }
+.result-stat.gold { border-top-color:var(--gold); }
+.result-stat .val { font-size:26px; font-weight:900; color:var(--primary-dark); font-family:'Consolas',monospace; line-height:1.1; }
+.result-stat.green .val { color:var(--green-dark); }
+.result-stat.red .val { color:var(--red-dark); }
+.result-stat.gold .val { color:var(--gold-dark); }
+.result-stat .lbl { font-size:10.5px; color:var(--text-light); text-transform:uppercase; letter-spacing:.8px; margin-top:4px; font-weight:700; }
+
+/* SAVE PANEL */
+.save-panel { background:var(--card); border:2px solid var(--primary-light); border-radius:16px; padding:20px; margin-bottom:22px; box-shadow:var(--shadow); }
+.save-panel h3 { font-size:16px; color:var(--primary-dark); margin-bottom:12px; }
+.save-status { padding:14px 18px; border-radius:10px; font-size:14px; font-weight:700; display:flex; align-items:center; gap:10px; line-height:1.5; border-left:4px solid; }
+.save-status .st-icon { font-size:22px; flex-shrink:0; }
+.save-status.loading { background:#fff8e1; color:#f57f17; border-color:#ffb300; }
+.save-status.loading .st-icon { animation:spin 1.5s linear infinite; display:inline-block; }
+@keyframes spin { 0%{transform:rotate(0);} 100%{transform:rotate(360deg);} }
+.save-status.success { background:#e8f5e9; color:#2e7d32; border-color:#43a047; }
+.save-status.error { background:#ffebee; color:#c62828; border-color:#e53935; }
+.save-status.warning { background:#fff3e0; color:#e65100; border-color:#fb8c00; }
+.save-status .st-text { flex:1; font-size:13px; }
+.save-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.save-btn { padding:9px 16px; border:none; border-radius:8px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:6px; }
+.save-btn.purple { background:linear-gradient(135deg,#8e24aa,#ab47bc); color:#fff; box-shadow:0 4px 12px rgba(142,36,170,.35); }
+.save-btn.purple:hover { transform:translateY(-2px); }
+.save-btn.outline { background:#fff; color:var(--primary-dark); border:2px solid var(--primary-light); }
+.save-btn.outline:hover { background:#f5f9ff; transform:translateY(-2px); }
+
+/* REVIEW */
+.review-title { font-size:16px; font-weight:800; color:var(--primary-dark); margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid var(--border); }
+.review-q { background:var(--card); border-radius:12px; padding:16px 18px; margin-bottom:10px; box-shadow:var(--shadow); border-left:4px solid var(--green); }
+.review-q.wrong { border-left-color:var(--red); }
+.review-q.unanswered { border-left-color:var(--gold); }
+.review-q-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.review-q-num { font-weight:900; color:var(--primary-dark); font-size:13px; }
+.review-badge { margin-left:auto; padding:3px 12px; border-radius:12px; font-size:10px; font-weight:800; text-transform:uppercase; }
+.review-badge.correct { background:#e8f5e9; color:var(--green-dark); border:1px solid #a5d6a7; }
+.review-badge.wrong { background:#ffebee; color:var(--red-dark); border:1px solid #ef9a9a; }
+.review-badge.unanswered { background:#fff8e1; color:var(--gold-dark); border:1px solid #ffe082; }
+.review-q-text { font-size:13.5px; font-weight:600; margin-bottom:10px; line-height:1.7; }
+.review-answer-row { display:flex; gap:10px; font-size:12.5px; padding:6px 0; border-top:1px dashed var(--border); flex-wrap:wrap; }
+.review-answer-row .label { font-weight:800; color:var(--text-light); min-width:100px; text-transform:uppercase; font-size:10.5px; letter-spacing:.5px; padding-top:2px; }
+.review-answer-row .value { flex:1; font-weight:600; min-width:200px; }
+.review-answer-row .value.correct { color:var(--green-dark); }
+.review-answer-row .value.wrong { color:var(--red-dark); }
+.review-answer-row .value.unanswered { color:var(--gold-dark); font-style:italic; }
+.review-explain { margin-top:10px; padding:10px 14px; background:#fffde7; border-radius:8px; font-size:12.5px; color:#5d4037; line-height:1.6; border-left:3px solid var(--gold); }
+.result-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px; padding-top:20px; border-top:2px dashed var(--border); }
+.result-action-btn { padding:12px 24px; border:none; border-radius:10px; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; transition:all .2s; }
+.result-action-btn.primary { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; box-shadow:0 4px 12px rgba(21,101,192,.35); }
+.result-action-btn.primary:hover { transform:translateY(-2px); }
+.result-action-btn.outline { background:#fff; color:var(--primary-dark); border:2px solid var(--primary-light); }
+.result-action-btn.outline:hover { background:#f5f9ff; transform:translateY(-2px); }
+
+/* TOAST + MODAL */
+.toast { position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-100px); background:linear-gradient(135deg,var(--green),#66bb6a); color:#fff; padding:12px 24px; border-radius:10px; font-weight:700; font-size:13px; box-shadow:0 8px 25px rgba(0,0,0,.25); z-index:9999; transition:transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events:none; max-width:90vw; }
+.toast.show { transform:translateX(-50%) translateY(20px); }
+.toast.error { background:linear-gradient(135deg,var(--red),#ef5350); }
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:10000; padding:20px; backdrop-filter:blur(4px); }
+.modal-overlay.show { display:flex; }
+.modal-box { background:#fff; border-radius:16px; padding:28px 26px; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.4); animation:modalIn .3s ease; }
+@keyframes modalIn { from{opacity:0;transform:scale(.9);} to{opacity:1;transform:scale(1);} }
+.modal-box .modal-icon { font-size:50px; margin-bottom:10px; display:block; }
+.modal-box h3 { font-size:18px; color:var(--primary-dark); margin-bottom:8px; }
+.modal-box p { font-size:14px; color:var(--text-light); margin-bottom:20px; line-height:1.6; }
+.modal-btns { display:flex; gap:10px; }
+.modal-btn { flex:1; padding:11px; border:none; border-radius:10px; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; transition:all .2s; }
+.modal-btn.cancel { background:#eceff1; color:var(--text); }
+.modal-btn.cancel:hover { background:#cfd8dc; }
+.modal-btn.confirm { background:linear-gradient(135deg,var(--green),#66bb6a); color:#fff; box-shadow:0 4px 12px rgba(67,160,71,.35); }
+
+@media (max-width:600px) {
+  .intro-card { padding:32px 22px; }
+  .intro-card h1 { font-size:20px; }
+  .test-header { padding:10px 14px; }
+  .header-chip { padding:5px 10px; font-size:11.5px; }
+  .submit-top { padding:6px 12px; font-size:11px; }
+  .q-nav-wrap { top:78px; padding:8px 14px; }
+  .q-chip { width:26px; height:26px; font-size:10.5px; }
+  .test-body { padding:16px 14px 120px; }
+  .exam-q { padding:16px; }
+  .exam-q-text { font-size:14px; }
+  .exam-opt { padding:10px 13px; font-size:13px; }
+  .result-wrap { padding:20px 14px 30px; }
+  .result-hero .score-big { font-size:54px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="intro-wrap">
+    <div class="intro-card">
+      <div class="badge">📝 Bài ôn tập</div>
+      <h1>ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I</h1>
+      <div class="subtitle">Môn Khoa học Tự nhiên 7 — Trường THCS Tân An Hội</div>
+      <ul class="info-list">
+        <li><strong>33 câu hỏi</strong> trắc nghiệm — Thang điểm <strong>10</strong></li>
+        <li>Mỗi câu có <strong>4 đáp án</strong> A, B, C, D — Chọn 1 đáp án đúng</li>
+        <li>Câu hỏi được <strong>xáo trộn ngẫu nhiên</strong> mỗi lần làm bài</li>
+        <li>Sau khi <strong>nộp bài</strong> mới xem được đáp án và điểm</li>
+      </ul>
+      <div class="auto-badge">
+        <span class="icon">⚡</span>
+        <span><strong>Tự động lưu kết quả:</strong> Nộp bài xong hệ thống tự gửi điểm về giáo viên.</span>
+      </div>
+      <div class="form-group">
+        <label>Họ và tên học sinh <span class="req">*</span></label>
+        <input type="text" id="input-name" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60">
+      </div>
+      <div class="form-group">
+        <label>Lớp</label>
+        <input type="text" id="input-class" placeholder="Ví dụ: 7A1" maxlength="20">
+      </div>
+      <button class="start-btn" onclick="startExam()">▶ Bắt đầu làm bài</button>
+      <div class="teacher-footer">GV thực hiện: <strong>Trần Phương Đông</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: TEST -->
+<div class="screen" id="screen-test">
+  <div class="test-header">
+    <div class="test-header-inner">
+      <div>
+        <div class="student-name">👤 <span id="hdr-name">—</span></div>
+        <div class="student-class" id="hdr-class">Lớp: —</div>
+      </div>
+      <div class="test-header-right">
+        <div class="header-chip">⏱ <span id="hdr-timer">00:00</span></div>
+        <div class="header-chip">✅ <span id="hdr-progress">0/33</span></div>
+        <button class="submit-top" onclick="confirmSubmit()">📤 Nộp bài</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner"><div class="progress-track"><div class="progress-fill" id="hdr-progress-fill"></div></div></div>
+  </div>
+  <div class="q-nav-wrap">
+    <div class="q-nav-inner">
+      <div class="q-nav-label">Câu:</div>
+      <div class="q-nav-chips" id="q-nav-chips"></div>
+    </div>
+  </div>
+  <div class="test-body">
+    <div class="test-instructions"><strong>📌 Hướng dẫn:</strong> Nhấp vào đáp án bạn chọn. Có thể đổi đáp án trước khi nộp. Nhấn <strong>"Nộp bài"</strong> khi đã hoàn thành.</div>
+    <div id="exam-questions"></div>
+  </div>
+  <div class="test-bottom-bar">
+    <div class="test-bottom-inner">
+      <div class="bottom-info">Đã trả lời: <strong><span id="bottom-count">0</span>/33</strong> câu</div>
+      <button class="submit-main" onclick="confirmSubmit()">📤 NỘP BÀI</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: RESULT -->
+<div class="screen" id="screen-result">
+  <div class="result-wrap">
+    <div class="result-hero">
+      <span class="emoji" id="res-emoji">🏆</span>
+      <h1 id="res-title">Kết quả bài làm</h1>
+      <div class="score-big"><span id="res-score">0.00</span><span class="den">/10</span></div>
+      <div class="grade-tag" id="res-grade">—</div>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat green"><div class="val" id="res-correct">0</div><div class="lbl">Câu đúng</div></div>
+      <div class="result-stat red"><div class="val" id="res-wrong">0</div><div class="lbl">Câu sai</div></div>
+      <div class="result-stat gold"><div class="val" id="res-time">00:00</div><div class="lbl">Thời gian</div></div>
+      <div class="result-stat"><div class="val" id="res-percent">0%</div><div class="lbl">Tỉ lệ đúng</div></div>
+    </div>
+    <div class="save-panel">
+      <h3>💾 Kết quả đã được lưu tự động</h3>
+      <div class="save-status loading" id="save-status">
+        <span class="st-icon" id="st-icon">⏳</span>
+        <span class="st-text" id="st-text">Đang gửi kết quả lên hệ thống...</span>
+      </div>
+      <div class="save-btns">
+        <button class="save-btn purple" onclick="manualResend()">📤 Gửi lại</button>
+        <button class="save-btn outline" onclick="copyResultsJSON()">📋 Copy JSON</button>
+        <button class="save-btn outline" onclick="downloadCSV()">⬇ Tải CSV</button>
+      </div>
+    </div>
+    <div class="review-title">📋 Xem lại chi tiết bài làm</div>
+    <div id="review-list"></div>
+    <div class="result-actions">
+      <button class="result-action-btn primary" onclick="retakeExam()">🔄 Làm lại bài mới</button>
+      <button class="result-action-btn outline" onclick="location.reload()">🏠 Về trang chủ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Thông báo</div>
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal-box">
+    <span class="modal-icon" id="modal-icon">⚠️</span>
+    <h3 id="modal-title">Xác nhận nộp bài</h3>
+    <p id="modal-msg">Bạn có chắc muốn nộp bài?</p>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Hủy</button>
+      <button class="modal-btn confirm" onclick="doSubmit()">Đồng ý nộp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CẤU HÌNH GOOGLE SHEET
+// ============================================================
+const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwZ5GBYIgJ3OgOR7G-cpiIvW8-h4wInELPDDTUIbsEtKDrDiyrNzO6eGdfzdLjoRlofgA/exec';
+const MAX_RETRY = 3;
+const RETRY_DELAY = 2000;
+const QUEUE_KEY = 'exam_khtn7_unsaved_queue';
+
+// ============================================================
+// 33 CÂU HỎI (đáp án đúng theo file)
+// ============================================================
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+const allQuestions = [
+  { q: 'Dụng cụ đo tốc độ chuyển động là gì?',
+    opts: ['Tốc kế', 'Tốc độ', 'Nhiệt kế', 'Đồng hồ'],
+    ans: 0, exp: 'Tốc kế là dụng cụ chuyên dụng để đo tốc độ chuyển động của vật. Tốc độ là đại lượng, nhiệt kế đo nhiệt độ, đồng hồ đo thời gian.' },
+  { q: 'Các nguyên tố trong bảng tuần hoàn các nguyên tố hoá học được sắp xếp theo thứ tự tăng dần của',
+    opts: ['Khối lượng.', 'Tỉ trọng.', 'Số proton.', 'Số neutron'],
+    ans: 2, exp: 'Các nguyên tố trong bảng tuần hoàn được sắp xếp theo chiều tăng dần của số proton (số hiệu nguyên tử Z).' },
+  { q: 'Bảng tuần hoàn các nguyên tố hoá học có:',
+    opts: ['7 nhóm A', '8 nhóm A', '9 nhóm A', '10 nhóm A'],
+    ans: 1, exp: 'Bảng tuần hoàn có 8 nhóm A (IA đến VIIIA) và 8 nhóm B (IB đến VIIIB).' },
+  { q: 'Các nguyên tố kim loại thuộc nhóm IIA đều có số electron ở lớp ngoài cùng là:',
+    opts: ['1e', '2e', '3e', '7e'],
+    ans: 1, exp: 'Nhóm IIA (kim loại kiềm thổ) có 2 electron ở lớp ngoài cùng. Nhóm IA có 1e, nhóm IIIA có 3e, nhóm VIIA có 7e.' },
+  { q: 'Trong các loại hạt cấu tạo nên nguyên tử, hạt mang điện tích âm là',
+    opts: ['electron', 'electron và neutron', 'proton', 'proton và neutron'],
+    ans: 0, exp: 'Electron (e) mang điện tích âm. Proton (p) mang điện tích dương, neutron (n) không mang điện.' },
+  { q: 'Hình mô tả cấu tạo nguyên tử oxygen: hạt nhân có ký hiệu <b>"+8"</b>, xung quanh có các electron ở 2 lớp vỏ. Số hiệu nguyên tử (số proton) của nguyên tố oxygen là:',
+    opts: ['9', '8', '7', '6'],
+    ans: 1, exp: 'Hạt nhân nguyên tử oxygen có ký hiệu "+8" nghĩa là có 8 proton. Số hiệu nguyên tử Z = số proton = 8.' },
+  { q: 'Chất nào dưới đây là hợp chất?',
+    opts: ['O₃', 'Cl₂', 'H₂O', 'H₂'],
+    ans: 2, exp: 'H₂O là hợp chất vì được tạo bởi 2 nguyên tố khác nhau (H và O). O₃, Cl₂, H₂ chỉ gồm 1 nguyên tố → đơn chất.' },
+  { q: 'Dãy chất nào sau đây chỉ gồm công thức hóa học của đơn chất?',
+    opts: ['O₃, C, Fe', 'Mg, K₂O, S', 'Al, Zn, H₂O', 'Al₂O₃, NaCl, HCl'],
+    ans: 0, exp: 'O₃, C, Fe đều là đơn chất (chỉ gồm 1 nguyên tố). Các dãy khác đều có hợp chất (K₂O, H₂O, Al₂O₃, NaCl, HCl).' },
+  { q: 'Phân tử nào dưới đây được hình thành từ liên kết cộng hóa trị?',
+    opts: ['NaCl', 'MgCl₂', 'CaO', 'O₂'],
+    ans: 3, exp: 'O₂ được hình thành từ liên kết cộng hóa trị giữa 2 nguyên tử phi kim. NaCl, MgCl₂, CaO là liên kết ion (kim loại + phi kim).' },
+  { q: 'Trong phân tử H₂, hai nguyên tử H đã liên kết với nhau bằng',
+    opts: ['1 cặp electron dùng chung', '3 cặp electron dùng chung', '2 cặp electron dùng chung', '4 cặp electron dùng chung'],
+    ans: 0, exp: 'Mỗi nguyên tử H có 1 electron lớp ngoài cùng, góp chung 1 electron tạo thành 1 cặp electron dùng chung (liên kết đơn H–H).' },
+  { q: 'Nguyên tố aluminium (Al) có 3 lớp electron trong nguyên tử, nguyên tố aluminium (Al) thuộc chu kì nào?',
+    opts: ['Chu kì 5', 'Chu kì 3', 'Chu kì 2', 'Chu kì 4'],
+    ans: 1, exp: 'Số lớp electron = số thứ tự chu kì. Al có 3 lớp electron → thuộc chu kì 3.' },
+  { q: 'Từ đồ thị quãng đường – thời gian, ta xác định được thông tin nào sau đây?',
+    opts: ['Tốc độ chuyển động', 'Thời gian chuyển động', 'Quãng đường chuyển động', 'Cả A, B và C'],
+    ans: 3, exp: 'Từ đồ thị quãng đường – thời gian, ta có thể xác định được: quãng đường đi được, thời gian chuyển động và tốc độ chuyển động (qua độ dốc).' },
+  { q: 'Khoảng cách an toàn giữa hai xe khi tham gia giao thông trên đường bộ được quy định như sau:' +
+      '<table class="question-table"><tr><th>Tốc độ lưu hành (km/h)</th><th>Khoảng cách an toàn tối thiểu (m)</th></tr>' +
+      '<tr><td>v = 60</td><td>35</td></tr>' +
+      '<tr><td>60 &lt; v ≤ 80</td><td>55</td></tr>' +
+      '<tr><td>80 &lt; v ≤ 100</td><td>70</td></tr>' +
+      '<tr><td>100 &lt; v ≤ 120</td><td>100</td></tr></table>' +
+      'Nhận xét nào dưới đây là đúng?',
+    opts: ['Tốc độ của xe càng lớn thì khoảng cách an toàn tối thiểu càng lớn', 'Tốc độ của xe càng nhỏ thì khoảng cách an toàn tối thiểu càng lớn', 'Tốc độ lưu hành của xe không ảnh hưởng đến khoảng cách an toàn của xe', 'Tốc độ của xe càng lớn thì khoảng cách an toàn tối thiểu càng nhỏ'],
+    ans: 0, exp: 'Nhìn vào bảng: v = 60 → 35m; 60-80 → 55m; 80-100 → 70m; 100-120 → 100m. Tốc độ càng lớn thì khoảng cách an toàn tối thiểu càng lớn.' },
+  { q: 'Điền từ phù hợp vào chỗ trống: "… có kích thước vô cùng nhỏ, tạo nên các chất".',
+    opts: ['Phân tử', 'Nguyên tử', 'Đơn chất', 'Hợp chất'],
+    ans: 1, exp: 'Nguyên tử là hạt vô cùng nhỏ, tạo nên các chất. Phân tử được tạo từ các nguyên tử.' },
+  { q: 'Trong hệ đo lường chính thức của nước ta, đơn vị đo tốc độ là:',
+    opts: ['m/s và km/h', 's/km và m/s', 'phút/m và km/h', 's/m và h/km'],
+    ans: 0, exp: 'Hệ đo lường chính thức của Việt Nam dùng đơn vị tốc độ là m/s và km/h.' },
+  { q: 'Kí hiệu hóa học của kim loại Calcium là',
+    opts: ['C', 'Zn', 'Al', 'Ca'],
+    ans: 3, exp: 'Calcium (canxi) có kí hiệu hóa học là Ca. C là Carbon, Zn là Zinc (kẽm), Al là Aluminium (nhôm).' },
+  { q: 'Đại lượng nào sau đây cho biết mức độ nhanh hay chậm của chuyển động?',
+    opts: ['Quãng đường', 'Thời gian chuyển động', 'Tốc độ', 'Tần số'],
+    ans: 2, exp: 'Tốc độ là đại lượng cho biết mức độ nhanh hay chậm của chuyển động.' },
+  { q: 'Gọi s là quãng đường đi được, t là thời gian đi hết quãng đường đó, v là tốc độ chuyển động. Công thức tính tốc độ là',
+    opts: [`v = ${F('s','t')}`, 'v = t · s', `v = ${F('t','s')}`, `s = ${F('v','t')}`],
+    ans: 0, exp: 'Công thức tính tốc độ: v = s/t (quãng đường chia thời gian).' },
+  { q: 'Có những hạt nào được tìm thấy trong hạt nhân của nguyên tử?',
+    opts: ['Các hạt mang điện tích âm (electron).', 'Các hạt neutron và hạt proton.', 'Các hạt neutron không mang điện.', 'Hạt nhân nguyên tử không chứa hạt nào bên trong.'],
+    ans: 1, exp: 'Hạt nhân nguyên tử gồm 2 loại hạt: proton (mang điện dương) và neutron (không mang điện).' },
+  { q: 'Đồ thị quãng đường – thời gian của một vật chuyển động với tốc độ không đổi là một đường',
+    opts: ['thẳng', 'cong', 'gấp khúc', 'không xác định'],
+    ans: 0, exp: 'Vật chuyển động thẳng đều (tốc độ không đổi) có đồ thị quãng đường – thời gian là một đường thẳng đi qua gốc tọa độ.' },
+  { q: 'Nhà khoa học nổi tiếng người Nga đã có công trong việc xây dựng bảng tuần hoàn sử dụng đến ngày nay là',
+    opts: ['D. I. Mendeleev.', 'Niels Bohr.', 'Ernest Rutherford.', 'John Dalton.'],
+    ans: 0, exp: 'Dmitri Ivanovich Mendeleev (người Nga) là người xây dựng bảng tuần hoàn các nguyên tố hóa học mà chúng ta sử dụng đến ngày nay.' },
+  { q: 'Từ đồ thị quãng đường – thời gian, ta không thể xác định được thông tin nào sau đây?',
+    opts: ['Thời gian chuyển động.', 'Quãng đường đi được.', 'Tốc độ chuyển động.', 'Hướng chuyển động.'],
+    ans: 3, exp: 'Đồ thị quãng đường – thời gian chỉ cho biết thời gian, quãng đường và tốc độ. KHÔNG thể xác định hướng chuyển động của vật.' },
+  { q: 'Để đo tốc độ của một người chạy cự li ngắn, ta cần những dụng cụ đo nào?',
+    opts: ['Cổng quang điện và thước cuộn.', 'Thước thẳng và đồng hồ treo tường.', 'Đồng hồ đo thời gian hiện số kết nối với cổng quang điện.', 'Thước cuộn và đồng hồ bấm giây.'],
+    ans: 3, exp: 'Để đo tốc độ người chạy cự li ngắn, cần thước cuộn (đo quãng đường) và đồng hồ bấm giây (đo thời gian).' },
+  { q: 'Nguồn âm là:',
+    opts: ['các vật dao động phát ra âm.', 'các vật chuyển động phát ra âm.', 'vật có dòng điện chạy qua.', 'vật phát ra năng lượng nhiệt.'],
+    ans: 0, exp: 'Nguồn âm là các vật dao động phát ra âm thanh.' },
+  { q: 'Một đoàn tàu hỏa đi từ ga A đến ga B cách nhau 30 km trong 45 phút. Tốc độ của đoàn tàu là',
+    opts: ['60 km/h.', '40 km/h.', '50 km/h.', '55 km/h.'],
+    ans: 1, exp: `Đổi 45 phút = 0,75 giờ. Tốc độ v = ${F('s','t')} = ${F(30, 0.75)} = 40 km/h.` },
+  { q: 'Khối lượng của một proton hoặc một neutron xấp xỉ bằng 1 đơn vị nào sau đây?',
+    opts: ['gam.', 'amu.', 'mL.', 'kg.'],
+    ans: 1, exp: 'Khối lượng của proton và neutron xấp xỉ 1 amu (đơn vị khối lượng nguyên tử).' },
+  { q: 'Trong công thức hóa học NH₃, N có hóa trị bao nhiêu? Biết H có hóa trị I.',
+    opts: ['I.', 'II.', 'III.', 'IV.'],
+    ans: 2, exp: 'Gọi a là hóa trị của N. Theo quy tắc hóa trị: a × 1 = I × 3 → a = III. Vậy N có hóa trị III.' },
+  { q: 'Cho đồ thị quãng đường – thời gian của một xe. Đồ thị là một đường thẳng nằm ngang song song với trục thời gian (quãng đường không đổi theo thời gian). Nhận xét nào dưới đây là đúng?',
+    opts: ['Xe đang đứng yên.', 'Xe đang chuyển động với tốc độ không đổi.', 'Xe đang chuyển động nhanh dần.', 'Xe đang chuyển động chậm dần.'],
+    ans: 0, exp: 'Đồ thị là đường thẳng nằm ngang → quãng đường không thay đổi theo thời gian → xe đang đứng yên.' },
+  { q: 'Kí hiệu hóa học của kim loại Iron là',
+    opts: ['C', 'Zn', 'Fe', 'Ca'],
+    ans: 2, exp: 'Iron (sắt) có kí hiệu hóa học là Fe. C là Carbon, Zn là Zinc (kẽm), Ca là Calcium (canxi).' },
+  { q: 'Đổi 36 km/h = …… m/s',
+    opts: ['10 m/s', '129,6 m/s', '3,6 m/s', '12,96 m/s'],
+    ans: 0, exp: `Đổi đơn vị: 36 km/h = ${F(36, 3.6)} = 10 m/s.` },
+  { q: 'Khi tốc độ của xe càng lớn thì khoảng cách an toàn tối thiểu giữa hai xe',
+    opts: ['càng nhỏ.', 'càng lớn.', 'không thay đổi.', 'bằng không.'],
+    ans: 1, exp: 'Khi tốc độ càng lớn, xe cần nhiều thời gian và quãng đường hơn để dừng lại → khoảng cách an toàn tối thiểu càng lớn.' },
+  { q: 'Độ to của âm phụ thuộc vào',
+    opts: ['tần số dao động của nguồn âm.', 'biên độ dao động của nguồn âm.', 'thời gian dao động của nguồn âm.', 'màu sắc của nguồn âm.'],
+    ans: 1, exp: 'Độ to của âm phụ thuộc vào biên độ dao động: biên độ càng lớn → âm càng to. Độ cao phụ thuộc vào tần số.' },
+  { q: 'Một vật chuyển động thẳng đều có đồ thị quãng đường – thời gian là đường thẳng đi qua gốc toạ độ; sau 4 s vật đi được 20 m. Tốc độ của vật là',
+    opts: ['4 m/s.', '5 m/s.', '8 m/s.', '80 m/s.'],
+    ans: 1, exp: `Tốc độ v = ${F('s','t')} = ${F(20, 4)} = 5 m/s.` }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const TOTAL_Q = allQuestions.length;
+const TOTAL_SCORE = 10;
+const POINTS_PER_Q = TOTAL_SCORE / TOTAL_Q;
+
+let examState = {
+  studentName: '', studentClass: '', questions: [], answers: {},
+  startTime: 0, endTime: 0, timerId: null, submitted: false
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function startExam() {
+  const name = document.getElementById('input-name').value.trim();
+  const cls = document.getElementById('input-class').value.trim();
+  if (!name) {
+    showToast('Vui lòng nhập họ và tên!', true);
+    document.getElementById('input-name').focus();
+    return;
+  }
+  examState.studentName = name;
+  examState.studentClass = cls || '(Chưa điền)';
+  examState.questions = shuffle(allQuestions);
+  examState.answers = {};
+  examState.startTime = Date.now();
+  examState.endTime = 0;
+  examState.submitted = false;
+  document.getElementById('hdr-name').textContent = name;
+  document.getElementById('hdr-class').textContent = 'Lớp: ' + (cls || '—');
+  renderExamQuestions();
+  renderQuestionNav();
+  showScreen('screen-test');
+  if (examState.timerId) clearInterval(examState.timerId);
+  examState.timerId = setInterval(updateTimer, 1000);
+  updateTimer();
+  updateProgress();
+}
+
+function renderExamQuestions() {
+  const list = document.getElementById('exam-questions');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  examState.questions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'exam-q';
+    card.id = 'examq-' + idx;
+    const opts = q.opts.map((opt, i) => `
+      <div class="exam-opt" onclick="selectAnswer(${idx}, ${i})" id="opt-${idx}-${i}">
+        <span class="exam-opt-letter">${letters[i]}</span>
+        <span class="exam-opt-text">${opt}</span>
+      </div>
+    `).join('');
+    card.innerHTML = `
+      <div class="exam-q-header">
+        <div class="exam-q-num">${idx + 1}</div>
+        <div class="exam-q-points">${POINTS_PER_Q.toFixed(2)} điểm</div>
+      </div>
+      <div class="exam-q-text">${q.q}</div>
+      <div class="exam-opts">${opts}</div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function renderQuestionNav() {
+  const nav = document.getElementById('q-nav-chips');
+  nav.innerHTML = '';
+  for (let i = 0; i < TOTAL_Q; i++) {
+    const chip = document.createElement('button');
+    chip.className = 'q-chip';
+    chip.id = 'chip-' + i;
+    chip.textContent = i + 1;
+    chip.onclick = () => document.getElementById('examq-' + i).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    nav.appendChild(chip);
+  }
+}
+
+function selectAnswer(qIdx, optIdx) {
+  if (examState.submitted) return;
+  examState.answers[qIdx] = optIdx;
+  const card = document.getElementById('examq-' + qIdx);
+  const opts = card.querySelectorAll('.exam-opt');
+  opts.forEach((o, i) => {
+    if (i === optIdx) o.classList.add('selected');
+    else o.classList.remove('selected');
+  });
+  document.getElementById('chip-' + qIdx).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.keys(examState.answers).length;
+  document.getElementById('hdr-progress').textContent = answered + '/' + TOTAL_Q;
+  document.getElementById('bottom-count').textContent = answered;
+  document.getElementById('hdr-progress-fill').style.width = (answered / TOTAL_Q * 100) + '%';
+}
+
+function updateTimer() {
+  if (examState.submitted) return;
+  const elapsed = Math.floor((Date.now() - examState.startTime) / 1000);
+  const min = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const sec = String(elapsed % 60).padStart(2, '0');
+  document.getElementById('hdr-timer').textContent = min + ':' + sec;
+}
+
+function confirmSubmit() {
+  const answered = Object.keys(examState.answers).length;
+  const unanswered = TOTAL_Q - answered;
+  const icon = document.getElementById('modal-icon');
+  const title = document.getElementById('modal-title');
+  const msg = document.getElementById('modal-msg');
+  if (unanswered === 0) {
+    icon.textContent = '✅';
+    title.textContent = 'Xác nhận nộp bài';
+    msg.textContent = `Bạn đã trả lời đầy đủ ${TOTAL_Q}/${TOTAL_Q} câu. Nhấn "Đồng ý nộp" để xem kết quả.`;
+  } else {
+    icon.textContent = '⚠️';
+    title.textContent = 'Còn câu chưa trả lời!';
+    msg.textContent = `Bạn còn ${unanswered} câu chưa trả lời. Nộp bài ngay? (Câu chưa trả lời sẽ tính là SAI)`;
+  }
+  document.getElementById('modal-confirm').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal-confirm').classList.remove('show');
+}
+
+function doSubmit() {
+  closeModal();
+  examState.submitted = true;
+  examState.endTime = Date.now();
+  if (examState.timerId) {
+    clearInterval(examState.timerId);
+    examState.timerId = null;
+  }
+  calculateAndShowResult();
+  autoSaveToSheet();
+}
+
+function calculateAndShowResult() {
+  let correct = 0, wrong = 0;
+  examState.questions.forEach((q, idx) => {
+    const user = examState.answers[idx];
+    if (user === undefined) wrong++;
+    else if (user === q.ans) correct++;
+    else wrong++;
+  });
+  const score = correct * POINTS_PER_Q;
+  const percent = Math.round((correct / TOTAL_Q) * 100);
+  const elapsed = Math.floor((examState.endTime - examState.startTime) / 1000);
+  const timeStr = String(Math.floor(elapsed / 60)).padStart(2, '0') + ':' + String(elapsed % 60).padStart(2, '0');
+
+  let grade, emoji;
+  if (correct === TOTAL_Q) { grade = 'XUẤT SẮC — HOÀN HẢO'; emoji = '👑'; }
+  else if (correct >= 30) { grade = 'XUẤT SẮC'; emoji = '🏆'; }
+  else if (correct >= 26) { grade = 'GIỎI'; emoji = '🎉'; }
+  else if (correct >= 22) { grade = 'KHÁ'; emoji = '💪'; }
+  else if (correct >= 17) { grade = 'TRUNG BÌNH'; emoji = '📖'; }
+  else { grade = 'CẦN CỐ GẮNG THÊM'; emoji = '💡'; }
+
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-title').textContent = `Chúc mừng ${examState.studentName}!`;
+  document.getElementById('res-score').textContent = score.toFixed(2);
+  document.getElementById('res-grade').textContent = grade;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-time').textContent = timeStr;
+  document.getElementById('res-percent').textContent = percent + '%';
+  renderReview();
+
+  window.examResults = {
+    timestamp: new Date().toISOString(),
+    name: examState.studentName,
+    class: examState.studentClass,
+    score: parseFloat(score.toFixed(2)),
+    correct, wrong, total: TOTAL_Q, percent,
+    time: timeStr, timeSeconds: elapsed, grade,
+    answers: examState.questions.map((q, idx) => ({
+      qNum: idx + 1,
+      question: q.q.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+      userAnswer: examState.answers[idx] !== undefined
+        ? ['A','B','C','D'][examState.answers[idx]] + '. ' + q.opts[examState.answers[idx]].replace(/<[^>]*>/g, ' ')
+        : 'Chưa trả lời',
+      correctAnswer: ['A','B','C','D'][q.ans] + '. ' + q.opts[q.ans].replace(/<[^>]*>/g, ' '),
+      isCorrect: examState.answers[idx] === q.ans
+    }))
+  };
+  showScreen('screen-result');
+}
+
+function renderReview() {
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  examState.questions.forEach((q, idx) => {
+    const user = examState.answers[idx];
+    const isCorrect = user === q.ans;
+    const isUnanswered = user === undefined;
+    const card = document.createElement('div');
+    card.className = 'review-q' + (isCorrect ? '' : (isUnanswered ? ' unanswered' : ' wrong'));
+    const badge = isCorrect
+      ? '<span class="review-badge correct">✓ Đúng</span>'
+      : (isUnanswered ? '<span class="review-badge unanswered">○ Chưa trả lời</span>' : '<span class="review-badge wrong">✗ Sai</span>');
+    const userAnsHTML = isUnanswered
+      ? '<span class="value unanswered">Chưa trả lời</span>'
+      : `<span class="value ${isCorrect ? 'correct' : 'wrong'}">${letters[user]}. ${q.opts[user]}</span>`;
+    card.innerHTML = `
+      <div class="review-q-header">
+        <span class="review-q-num">Câu ${idx + 1}</span>${badge}
+      </div>
+      <div class="review-q-text">${q.q}</div>
+      <div class="review-answer-row"><span class="label">Bạn chọn:</span>${userAnsHTML}</div>
+      <div class="review-answer-row"><span class="label">Đáp án đúng:</span><span class="value correct">${letters[q.ans]}. ${q.opts[q.ans]}</span></div>
+      <div class="review-explain"><strong>💡 Giải thích:</strong> ${q.exp}</div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+// ============================================================
+// AUTO SAVE
+// ============================================================
+function setSaveStatus(type, icon, text) {
+  const statusEl = document.getElementById('save-status');
+  if (!statusEl) return;
+  statusEl.className = 'save-status ' + type;
+  document.getElementById('st-icon').textContent = icon;
+  document.getElementById('st-text').innerHTML = text;
+}
+
+async function autoSaveToSheet(attempt = 1) {
+  if (!SHEET_WEBHOOK_URL) {
+    setSaveStatus('warning', '⚠️', 'Chưa cấu hình URL Google Sheet. Kết quả đã lưu tạm trên máy — giáo viên vui lòng cấu hình để tự động gửi.');
+    queueResultLocally();
+    return;
+  }
+  if (attempt === 1) setSaveStatus('loading', '⏳', 'Đang gửi kết quả lên Google Sheet...');
+  else setSaveStatus('loading', '⏳', `Đang thử lại lần ${attempt}/${MAX_RETRY}...`);
+  try {
+    await fetch(SHEET_WEBHOOK_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(window.examResults)
+    });
+    setSaveStatus('success', '✅', `Đã lưu kết quả thành công lên Google Sheet!<br><small style="opacity:.75;font-size:11.5px;">Giáo viên sẽ nhận được điểm của em ngay.</small>`);
+    clearQueuedResult(window.examResults.timestamp);
+    showToast('✓ Đã lưu kết quả thành công!');
+  } catch (err) {
+    console.error('Lỗi lưu lần ' + attempt + ':', err);
+    if (attempt < MAX_RETRY) {
+      setSaveStatus('loading', '⏳', `Mạng có vấn đề. Đang thử lại lần ${attempt + 1}/${MAX_RETRY}...`);
+      setTimeout(() => autoSaveToSheet(attempt + 1), RETRY_DELAY);
+    } else {
+      setSaveStatus('error', '❌', `Không gửi được sau ${MAX_RETRY} lần thử.<br>Kết quả đã được lưu tạm trên máy. Nhấn "Gửi lại" hoặc liên hệ giáo viên.`);
+      queueResultLocally();
+      showToast('Lỗi gửi kết quả! Đã lưu tạm.', true);
+    }
+  }
+}
+
+function queueResultLocally() {
+  try {
+    const queue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    const filtered = queue.filter(r => r.timestamp !== window.examResults.timestamp);
+    filtered.push(window.examResults);
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(filtered));
+  } catch (e) { console.error(e); }
+}
+
+function clearQueuedResult(timestamp) {
+  try {
+    const queue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(queue.filter(r => r.timestamp !== timestamp)));
+  } catch (e) {}
+}
+
+async function retryQueuedResults() {
+  if (!SHEET_WEBHOOK_URL) return;
+  try {
+    const queue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    if (!queue.length) return;
+    const remaining = [];
+    for (const result of queue) {
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(result)
+        });
+      } catch (e) { remaining.push(result); }
+    }
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
+    if (remaining.length === 0 && queue.length > 0) showToast('Đã gửi bù các kết quả còn tồn đọng!');
+  } catch (e) {}
+}
+
+function manualResend() {
+  if (!SHEET_WEBHOOK_URL) {
+    showToast('Chưa cấu hình URL Google Sheet!', true);
+    return;
+  }
+  autoSaveToSheet(1);
+}
+
+function copyResultsJSON() {
+  const json = JSON.stringify(window.examResults, null, 2);
+  navigator.clipboard.writeText(json).then(() => {
+    showToast('Đã copy kết quả (JSON)!');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = json;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Đã copy kết quả!');
+  });
+}
+
+function downloadCSV() {
+  const r = window.examResults;
+  let csv = '\uFEFF';
+  csv += 'Họ tên,Lớp,Điểm,Đúng,Sai,Tổng,Tỉ lệ,Thời gian,Xếp loại,Thời điểm\n';
+  csv += `"${r.name}","${r.class}",${r.score},${r.correct},${r.wrong},${r.total},${r.percent}%,"${r.time}","${r.grade}","${r.timestamp}"\n\n`;
+  csv += 'Câu hỏi,Đáp án chọn,Đáp án đúng,Kết quả\n';
+  r.answers.forEach(a => {
+    csv += `"${a.question.replace(/"/g, '""')}","${a.userAnswer.replace(/"/g, '""')}","${a.correctAnswer.replace(/"/g, '""')}","${a.isCorrect ? 'Đúng' : 'Sai'}"\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `KetQua_KHTN7_${r.name.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Đã tải file CSV!');
+}
+
+function retakeExam() {
+  if (!confirm('Bắt đầu bài làm mới? Kết quả hiện tại đã được lưu tự động.')) return;
+  examState.questions = shuffle(allQuestions);
+  examState.answers = {};
+  examState.startTime = Date.now();
+  examState.endTime = 0;
+  examState.submitted = false;
+  renderExamQuestions();
+  renderQuestionNav();
+  updateProgress();
+  showScreen('screen-test');
+  if (examState.timerId) clearInterval(examState.timerId);
+  examState.timerId = setInterval(updateTimer, 1000);
+  updateTimer();
+  showToast('Đã bắt đầu bài làm mới!');
+}
+
+document.getElementById('input-name').addEventListener('keypress', e => { if (e.key === 'Enter') startExam(); });
+document.getElementById('input-class').addEventListener('keypress', e => { if (e.key === 'Enter') startExam(); });
+setTimeout(() => document.getElementById('input-name')?.focus(), 300);
+window.addEventListener('load', () => setTimeout(retryQueuedResults, 1500));
+</script>
+
+</body>
+</html>
